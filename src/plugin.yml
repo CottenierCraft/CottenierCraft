@@ -1,0 +1,15 @@
+main: tech.jossecottenier.cotteniercraft.Main
+name: CottenierCraft
+version: "0.4"
+author: Josse Cottenier
+api-version: 1.13
+
+commands:
+  hub:
+  cotteniercraft:
+  admins:
+  toggleblockbreak:
+  npc:
+  toggledebugging:
+    aliases: [td]
+  myshopsaregone:
