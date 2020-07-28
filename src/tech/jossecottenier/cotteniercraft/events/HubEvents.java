@@ -1,8 +1,5 @@
 package tech.jossecottenier.cotteniercraft.events;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -95,14 +92,12 @@ public class HubEvents implements Listener {
 		Player player = (Player)event.getWhoClicked();
 		String destination = ChatColor.stripColor(compass.navigationMenuContents.get(event.getSlot()).getItemMeta().getDisplayName());
 		
-		List<String> gameTypes = new ArrayList<String>();
-		gameTypes.add("SpongeWars");
-		
-		if (gameTypes.indexOf(destination) == -1) {
+		if (destination.equals("SpongeWars")) {
+			navigation.toPlayGround(player, destination);
+		} else if (destination.equals("Island Survival")) {
+			player.teleport(Bukkit.getWorld("IslandSurvival-Plains").getSpawnLocation());
+		} else {
 			player.sendMessage(ChatColor.RED + "This gamemode is yet to be implemented");
-			return;
 		}
-		
-		navigation.toPlayGround(player, destination);
 	}
 }
