@@ -56,7 +56,7 @@ public class Main extends JavaPlugin {
 		MapList.getMaps();
 		
 		this.getCommand("admins").setExecutor(permissions);
-		this.getCommand("toggleblockbreak").setExecutor(permissions);
+		this.getCommand("toggleworldmodify").setExecutor(permissions);
 		this.getCommand("hub").setExecutor(navigation);
 		this.getCommand("toggledebugging").setExecutor(new Debugging());
 		

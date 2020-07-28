@@ -14,17 +14,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 import net.luckperms.api.LuckPerms;
-import net.luckperms.api.model.group.Group;
 import net.luckperms.api.model.user.User;
-import net.luckperms.api.node.Node;
-import net.luckperms.api.node.NodeType;
-import net.luckperms.api.node.types.InheritanceNode;
 import net.md_5.bungee.api.ChatColor;
 
 public class Permissions implements CommandExecutor,Listener {
+	private final List<String> protectedWorlds = Arrays.asList(new String[] { "Hub", "IslandSurvival-Plains" });
+	private final List<Player> adminsPlus = new ArrayList<>();
 	
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd,String label,String[] args) {
@@ -94,24 +93,16 @@ public class Permissions implements CommandExecutor,Listener {
 			}
 		}
 		
-		if (label.equalsIgnoreCase("toggleblockbreak")) {
-			Group admins = luckPermsApi.getGroupManager().getGroup("admins");
-			Group adminsPlus = luckPermsApi.getGroupManager().getGroup("admins+");
+		if (label.equalsIgnoreCase("toggleworldmodify")) {
+			if (adminsPlus.contains(playerToReply)) {
+				playerToReply.sendMessage(ChatColor.GOLD + "Modifying world is now " + ChatColor.RED + "off");
+				adminsPlus.remove(playerToReply);
+				
+				return true;
+			}
 			
-			luckPermsApi.getUserManager().modifyUser(playerToReply.getUniqueId(), (User user) -> {
-				
-				user.data().clear(NodeType.INHERITANCE::matches);
-				
-				Node node;
-				
-				if (user.getPrimaryGroup().equals("admins")) {
-					node = InheritanceNode.builder(admins).build();
-				} else {
-					node = InheritanceNode.builder(adminsPlus).build();
-				}
-				
-				user.data().add(node);
-			});
+			playerToReply.sendMessage(ChatColor.GOLD + "Modifying world is now " + ChatColor.GREEN + "on");
+			adminsPlus.add(playerToReply);
 			
 			return true;
 		}
@@ -121,9 +112,14 @@ public class Permissions implements CommandExecutor,Listener {
 	
 	@EventHandler
 	public void onBlockBreak(BlockBreakEvent event) {
-		List<String> protectedWorlds = Arrays.asList(new String[] {"Hub"});
-		
-		if (protectedWorlds.contains(event.getPlayer().getWorld().getName())) {
+		if (protectedWorlds.contains(event.getPlayer().getWorld().getName()) && !adminsPlus.contains(event.getPlayer())) {
+			event.setCancelled(true);
+		}
+	}
+	
+	@EventHandler
+	public void onBlockPlace(BlockPlaceEvent event) {
+		if (protectedWorlds.contains(event.getPlayer().getWorld().getName()) && !adminsPlus.contains(event.getPlayer())) {
 			event.setCancelled(true);
 		}
 	}

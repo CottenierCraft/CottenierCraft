@@ -8,8 +8,9 @@ commands:
   hub:
   cotteniercraft:
   admins:
-  toggleblockbreak:
   npc:
   toggledebugging:
     aliases: [td]
+  toggleworldmodify:
+    aliases: [twm]
   myshopsaregone:
