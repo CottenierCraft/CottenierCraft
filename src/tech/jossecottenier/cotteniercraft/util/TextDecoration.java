@@ -24,4 +24,15 @@ public class TextDecoration {
 		
 		return currencyString;
 	}
+	
+	public static String displayEnumConstant(String enumConstant) {
+		final String[] words = enumConstant.split("_");
+		
+		for (int i = 0; i < words.length; i++) {
+			final String word = words[i].charAt(0) + words[i].substring(1).toLowerCase();
+			words[i] = word;
+		}
+		
+		return String.join(" ", words);
+	}
 }
