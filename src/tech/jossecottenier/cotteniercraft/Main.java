@@ -23,6 +23,7 @@ import tech.jossecottenier.cotteniercraft.games.Server;
 import tech.jossecottenier.cotteniercraft.games.ServerList;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvival;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalCommands;
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalEvents;
 import tech.jossecottenier.cotteniercraft.games.spongewars.Events;
 import tech.jossecottenier.cotteniercraft.games.spongewars.MapList;
 import tech.jossecottenier.cotteniercraft.games.spongewars.ShopNPC;
@@ -58,11 +59,14 @@ public class Main extends JavaPlugin {
 		IslandSurvival.createNavigationMenu();
 		MapList.getMaps();
 		
+		final IslandSurvivalCommands islandSurvivalCommands = new IslandSurvivalCommands();
+		
 		this.getCommand("hub").setExecutor(navigation);
 		this.getCommand("admins").setExecutor(permissions);
 		this.getCommand("toggleworldmodify").setExecutor(permissions);
 		this.getCommand("toggledebugging").setExecutor(new Debugging());
-		this.getCommand("dimension").setExecutor(new IslandSurvivalCommands());
+		this.getCommand("dimension").setExecutor(islandSurvivalCommands);
+		this.getCommand("dimensionwarper").setExecutor(islandSurvivalCommands);
 		
 		final Listener[] eventClasses = {
 				permissions, 
@@ -74,6 +78,7 @@ public class Main extends JavaPlugin {
 				new HidePlayerEvents(),
 				new ServerEvents(),
 				new Events(),
+				new IslandSurvivalEvents(),
 				spongeWarsShops
 		};
 		
