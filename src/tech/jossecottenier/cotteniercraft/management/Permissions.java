@@ -115,12 +115,22 @@ public class Permissions implements CommandExecutor,Listener {
 		if (protectedWorlds.contains(event.getPlayer().getWorld().getName()) && !adminsPlus.contains(event.getPlayer())) {
 			event.setCancelled(true);
 		}
+		else if (event.getPlayer().getWorld().getName().equals("IslandSurvival-Plains") && !adminsPlus.contains(event.getPlayer())) {
+			double x = event.getBlock().getLocation().getX();
+			double z = event.getBlock().getLocation().getZ();
+			if (x < 15 && x > - 20 && z > -150 && z < -100) event.setCancelled(true);
+		}
 	}
 	
 	@EventHandler
 	public void onBlockPlace(BlockPlaceEvent event) {
 		if (protectedWorlds.contains(event.getPlayer().getWorld().getName()) && !adminsPlus.contains(event.getPlayer())) {
 			event.setCancelled(true);
+		}
+		else if (event.getPlayer().getWorld().getName().equals("IslandSurvival-Plains") && !adminsPlus.contains(event.getPlayer())) {
+			double x = event.getBlock().getLocation().getX();
+			double z = event.getBlock().getLocation().getZ();
+			if (x < 15 && x > - 20 && z > -150 && z < -100) event.setCancelled(true);
 		}
 	}
 }
