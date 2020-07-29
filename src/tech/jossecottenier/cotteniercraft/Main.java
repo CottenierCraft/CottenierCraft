@@ -21,6 +21,7 @@ import tech.jossecottenier.cotteniercraft.events.PlaygroundEvents;
 import tech.jossecottenier.cotteniercraft.events.ServerEvents;
 import tech.jossecottenier.cotteniercraft.games.Server;
 import tech.jossecottenier.cotteniercraft.games.ServerList;
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvival;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalCommands;
 import tech.jossecottenier.cotteniercraft.games.spongewars.Events;
 import tech.jossecottenier.cotteniercraft.games.spongewars.MapList;
@@ -54,6 +55,7 @@ public class Main extends JavaPlugin {
 		
 		compass.createInventory();
 		spongeWarsShops.createInventories();
+		IslandSurvival.createNavigationMenu();
 		MapList.getMaps();
 		
 		this.getCommand("hub").setExecutor(navigation);
