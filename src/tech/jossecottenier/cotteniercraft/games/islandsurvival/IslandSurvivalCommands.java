@@ -1,0 +1,50 @@
+package tech.jossecottenier.cotteniercraft.games.islandsurvival;
+
+import java.util.Arrays;
+
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+
+import net.md_5.bungee.api.ChatColor;
+import tech.jossecottenier.cotteniercraft.util.TextDecoration;
+
+public class IslandSurvivalCommands implements CommandExecutor {
+	public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+		if (!(sender instanceof Player)) return false;
+		final Player player = (Player)sender;
+		
+		if (args.length != 1) {
+			return false;
+		}
+		
+		System.out.println(Arrays.toString(args));
+		
+		final Dimension[] dimensions = Dimension.values();
+		Dimension dimension;
+		
+		try {
+			dimension = Dimension.valueOf(args[0].toUpperCase());
+		} catch (IllegalArgumentException exception) {
+			String worldsString = "";
+			
+			for (int i = 0; i < dimensions.length; i++) {
+				worldsString += ChatColor.GOLD + TextDecoration.displayEnumConstant(dimensions[i].name());
+				
+				if (i != dimensions.length - 1) {
+					worldsString += ChatColor.RED + ", ";
+				}
+			}
+			
+			player.sendMessage(ChatColor.RED + "Invalid world, worlds are: " + worldsString);
+			return false;
+		}
+		
+		player.sendMessage(ChatColor.GREEN + "Teleporting...");
+		player.teleport(IslandSurvival.getDimension(dimension).getSpawnLocation());
+		
+		return true;
+	}
+}

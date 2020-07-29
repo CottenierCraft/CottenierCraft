@@ -15,12 +15,13 @@ import com.onarandombox.MultiverseCore.api.MVWorldManager;
 
 import net.minecraft.server.v1_16_R1.WorldServer;
 import tech.jossecottenier.cotteniercraft.events.ChatEvent;
-import tech.jossecottenier.cotteniercraft.events.HubEvents;
 import tech.jossecottenier.cotteniercraft.events.HidePlayerEvents;
+import tech.jossecottenier.cotteniercraft.events.HubEvents;
 import tech.jossecottenier.cotteniercraft.events.PlaygroundEvents;
 import tech.jossecottenier.cotteniercraft.events.ServerEvents;
 import tech.jossecottenier.cotteniercraft.games.Server;
 import tech.jossecottenier.cotteniercraft.games.ServerList;
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalCommands;
 import tech.jossecottenier.cotteniercraft.games.spongewars.Events;
 import tech.jossecottenier.cotteniercraft.games.spongewars.MapList;
 import tech.jossecottenier.cotteniercraft.games.spongewars.ShopNPC;
@@ -55,10 +56,11 @@ public class Main extends JavaPlugin {
 		spongeWarsShops.createInventories();
 		MapList.getMaps();
 		
+		this.getCommand("hub").setExecutor(navigation);
 		this.getCommand("admins").setExecutor(permissions);
 		this.getCommand("toggleworldmodify").setExecutor(permissions);
-		this.getCommand("hub").setExecutor(navigation);
 		this.getCommand("toggledebugging").setExecutor(new Debugging());
+		this.getCommand("dimension").setExecutor(new IslandSurvivalCommands());
 		
 		final Listener[] eventClasses = {
 				permissions, 

@@ -13,4 +13,6 @@ commands:
     aliases: [td]
   toggleworldmodify:
     aliases: [twm]
+  dimension:
+    usage: "Usage: /dimension [<dimension>|list]"
   myshopsaregone:
