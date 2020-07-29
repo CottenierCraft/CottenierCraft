@@ -217,6 +217,7 @@ public class Events implements Listener {
 	
 	@EventHandler
 	public void onShopAttacked(EntityDamageByEntityEvent event) {
+		if (!(event.getDamager() instanceof Player)) return;
 		if (!checkSpongeWars((Player)event.getDamager())) return;
 		
 		if (event.getEntity().getType() == EntityType.PIGLIN) event.setCancelled(true);
