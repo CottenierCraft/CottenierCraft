@@ -15,4 +15,5 @@ commands:
     aliases: [twm]
   dimension:
     usage: "Usage: /dimension [<dimension>|list]"
+  dimensionwarper:
   myshopsaregone:
