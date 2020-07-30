@@ -34,11 +34,11 @@ public class IslandSurvival {
 		explorationIconMeta.setDisplayName(ChatColor.YELLOW + "Exploration worlds");
 		explorationIcon.setItemMeta(explorationIconMeta);
 		
-		final int explorationIconLocation = 2;
+		final int explorationIconLocation = 1;
 		navigationMenu.setItem(explorationIconLocation, explorationIcon);
 		
 		for (int i = 0; i < explorationDimensions.length; i++) {
-			navigationMenu.setItem(explorationIconLocation + i + 1, explorationDimensions[i].getItem());
+			navigationMenu.setItem(explorationIconLocation + i + 2, explorationDimensions[i].getItem());
 		}
 	}
 	
