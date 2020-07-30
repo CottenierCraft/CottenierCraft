@@ -3,7 +3,7 @@ package tech.jossecottenier.cotteniercraft.games.islandsurvival;
 public enum Dimension {
 	PLAINS,
 	JUNGLE,
-	TAIGA,
+	SNOWY_TAIGA,
 	FLOWER_FOREST,
 	CAVES,
 	DESERT
