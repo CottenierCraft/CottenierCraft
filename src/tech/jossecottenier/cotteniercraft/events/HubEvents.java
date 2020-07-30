@@ -17,7 +17,6 @@ import com.onarandombox.MultiverseCore.api.MVWorldManager;
 
 import net.md_5.bungee.api.ChatColor;
 import tech.jossecottenier.cotteniercraft.Main;
-import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvival;
 import tech.jossecottenier.cotteniercraft.management.PlayerStatsManager;
 import tech.jossecottenier.cotteniercraft.navigation.Compass;
 import tech.jossecottenier.cotteniercraft.navigation.Navigation;
@@ -97,7 +96,6 @@ public class HubEvents implements Listener {
 			navigation.toPlayGround(player, destination);
 		} else if (destination.equals("Island Survival")) {
 			player.teleport(Bukkit.getWorld("IslandSurvival-Plains").getSpawnLocation());
-			IslandSurvival.onIslandSurvivalJoin(player);
 		} else {
 			player.sendMessage(ChatColor.RED + "This gamemode is yet to be implemented");
 		}

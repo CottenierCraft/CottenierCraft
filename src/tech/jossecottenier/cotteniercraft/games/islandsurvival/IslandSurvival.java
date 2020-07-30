@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -57,11 +56,6 @@ public class IslandSurvival {
 	
 	public static Inventory getNavigationMenu() {
 		return navigationMenu;
-	}
-	
-	public static void onIslandSurvivalJoin(Player player) {
-		player.getInventory().clear();
-		player.getInventory().addItem(getDimensionWarper());
 	}
 }
 
