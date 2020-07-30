@@ -15,15 +15,17 @@ public class IslandSurvivalCommands implements CommandExecutor {
 		final Player player = (Player)sender;
 		
 		if (label.equalsIgnoreCase("dimension")) {
-			if (args.length != 1) {
+			if (args.length < 1) {
 				return false;
 			}
 			
 			final Dimension[] dimensions = Dimension.values();
 			Dimension dimension;
 			
+			System.out.println(String.join("_", args).toUpperCase());
+			
 			try {
-				dimension = Dimension.valueOf(args[0].toUpperCase());
+				dimension = Dimension.valueOf(String.join("_", args).toUpperCase());
 			} catch (IllegalArgumentException exception) {
 				String worldsString = "";
 				

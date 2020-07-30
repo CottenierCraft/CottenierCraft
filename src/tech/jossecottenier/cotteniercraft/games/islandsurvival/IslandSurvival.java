@@ -11,6 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import net.md_5.bungee.api.ChatColor;
+import tech.jossecottenier.cotteniercraft.util.TextDecoration;
 
 public class IslandSurvival {
 	private static Inventory navigationMenu;
@@ -22,7 +23,7 @@ public class IslandSurvival {
 	};
 	
 	public static World getDimension(Dimension dimension) {
-		return Bukkit.getWorld("IslandSurvival-" + dimension.toString().charAt(0) + dimension.toString().substring(1).toLowerCase());
+		return Bukkit.getWorld("IslandSurvival-" + TextDecoration.displayEnumConstant(dimension.name()).replace(" ", "-"));
 	}
 	
 	public static void createNavigationMenu() {
