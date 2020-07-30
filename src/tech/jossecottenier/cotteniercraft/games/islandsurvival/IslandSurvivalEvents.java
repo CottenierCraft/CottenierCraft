@@ -6,7 +6,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.PlayerInventory;
+
+import tech.jossecottenier.cotteniercraft.util.inventories.YMLInventoryManager;
 
 public class IslandSurvivalEvents implements Listener {
 	private final Inventory navigationMenu;
@@ -52,5 +56,28 @@ public class IslandSurvivalEvents implements Listener {
 		}
 		
 		event.getWhoClicked().teleport(IslandSurvival.getDimension(dimension).getSpawnLocation());
+	}
+	
+	@EventHandler
+	public void onIslandSurvivalJoinOrLeave(PlayerTeleportEvent event) {
+		final Player player = event.getPlayer();
+		final PlayerInventory inventory = player.getInventory();
+		final String worldFrom = event.getFrom().getWorld().getName();
+		final String worldTo = event.getTo().getWorld().getName();
+		
+		// Joining
+		if (!worldFrom.contains("IslandSurvival-") && worldTo.contains("IslandSurvival-")) {
+			inventory.clear();
+			inventory.setContents(YMLInventoryManager.loadInventoryContents(player, "/islandsurvival/inventories.yml"));
+			inventory.addItem(IslandSurvival.getDimensionWarper());
+		}
+		
+		// Leaving
+		if (worldFrom.contains("IslandSurvival-") && !worldTo.contains("IslandSurvival-")) {
+			// Remove dimension warper
+			inventory.remove(IslandSurvival.getDimensionWarper());
+			
+			YMLInventoryManager.saveInventory(player, "/islandsurvival/inventories.yml");
+		}
 	}
 }
