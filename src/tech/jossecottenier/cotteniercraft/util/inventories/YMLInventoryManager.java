@@ -29,6 +29,10 @@ public class YMLInventoryManager {
 		
 		final FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
 		
+		// Clear YML file entry for current user
+		configuration.set(playerName, "");
+		
+		// Add inventory items to empty entry
 		for (int i = 0; i < inventoryItems.length; i++) {
 			if (inventoryItems[i] != null) {
 				configuration.set(playerName + "." + i, (new SavedItem(inventoryItems[i])).toString());
