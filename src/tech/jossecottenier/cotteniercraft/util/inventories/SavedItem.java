@@ -14,14 +14,20 @@ public class SavedItem {
 	
 	public static ItemStack fromString(String string) {
 		final String[] parameters = string.split(",");
+		
 		final Material material = Material.valueOf(parameters[0]);
 		final int amount = Integer.valueOf(parameters[1]);
 		final int durability = Integer.valueOf(parameters[2]);
+		final String displayName = parameters[3];
 		
 		final ItemStack item = new ItemStack(material, amount);
 		final ItemMeta meta = item.getItemMeta();
 		
 		((Damageable)meta).setDamage(durability);
+		if (!displayName.equals(" ")) {
+			meta.setDisplayName(displayName);
+		}
+		
 		item.setItemMeta(meta);
 		
 		return item;
@@ -29,10 +35,13 @@ public class SavedItem {
 	
 	@Override
 	public String toString() {
+		final ItemMeta meta = item.getItemMeta();
+		
 		final String name = item.getType().name();
 		final int amount = item.getAmount();
-		final int durability = ((Damageable)item.getItemMeta()).getDamage();
+		final int durability = ((Damageable)meta).getDamage();
+		final String displayName = meta.getDisplayName().equals("") ? " " : meta.getDisplayName();
 	
-		return name + "," + amount + "," + durability;
+		return name + "," + amount + "," + durability + "," + displayName;
 	}
 }
