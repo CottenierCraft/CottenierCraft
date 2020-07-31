@@ -1,23 +1,20 @@
-package tech.jossecottenier.cotteniercraft.navigation;
+package tech.jossecottenier.cotteniercraft.util.npc;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_16_R1.CraftServer;
 import org.bukkit.craftbukkit.v1_16_R1.CraftWorld;
 import org.bukkit.craftbukkit.v1_16_R1.entity.CraftPlayer;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 
 import com.mojang.authlib.GameProfile;
 
-import net.md_5.bungee.api.ChatColor;
 import net.minecraft.server.v1_16_R1.EntityPlayer;
 import net.minecraft.server.v1_16_R1.MinecraftServer;
+import net.minecraft.server.v1_16_R1.PacketPlayOutEntityDestroy;
 import net.minecraft.server.v1_16_R1.PacketPlayOutNamedEntitySpawn;
 import net.minecraft.server.v1_16_R1.PacketPlayOutPlayerInfo;
 import net.minecraft.server.v1_16_R1.PlayerConnection;
@@ -25,39 +22,40 @@ import net.minecraft.server.v1_16_R1.PlayerInteractManager;
 import net.minecraft.server.v1_16_R1.WorldServer;
 
 public class NPC implements Listener {
+	private EntityPlayer entityPlayer;
 	
-	private static List<EntityPlayer> NPCs = new ArrayList<EntityPlayer>();
-	
-	public void spawnNPC(Player player) {
+	public NPC(Location location, String name) {
 		MinecraftServer server = ((CraftServer)Bukkit.getServer()).getServer();
-		WorldServer world = ((CraftWorld)Bukkit.getWorld(player.getWorld().getName())).getHandle();
-		GameProfile gameProfile = new GameProfile(UUID.randomUUID(), ChatColor.YELLOW + "" + ChatColor.BOLD + "SpongeWars");
-		EntityPlayer npc = new EntityPlayer(server, world, gameProfile, new PlayerInteractManager(world));
-		npc.setLocation(player.getLocation().getX(), player.getLocation().getY(), player.getLocation().getZ(), player.getLocation().getYaw(), player.getLocation().getPitch());
+		WorldServer world = ((CraftWorld)Bukkit.getWorld(location.getWorld().getName())).getHandle();
+		GameProfile gameProfile = new GameProfile(UUID.randomUUID(), name);
+		entityPlayer = new EntityPlayer(server, world, gameProfile, new PlayerInteractManager(world));
+		entityPlayer.setLocation(location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
 		
-		addNPCPacket(npc);
+		addNPCPacket();
 	}
 	
-	private static void addNPCPacket(EntityPlayer npc) {
+	private void addNPCPacket() {
 		for (Player player : Bukkit.getOnlinePlayers()) {
-			PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
-			connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, npc));
-			connection.sendPacket(new PacketPlayOutNamedEntitySpawn(npc));
+			final PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
+			connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, entityPlayer));
+			connection.sendPacket(new PacketPlayOutNamedEntitySpawn(entityPlayer));
+			
+			// Hide NPC from tab list
+			connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, entityPlayer));
 		}
 	}
 	
-	private static void addJoinPacket(Player player) {
-		for (EntityPlayer npc : NPCs) {
-			PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
-			connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, npc));
-			connection.sendPacket(new PacketPlayOutNamedEntitySpawn(npc));
-		}
-	}
-	
-	@EventHandler
-	public void onPlayerJoin(PlayerJoinEvent event) {
-		if (NPCs.isEmpty()) return;
+	public void sendPacketsOnJoin(Player player) {
+		final PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
+		connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, entityPlayer));
+		connection.sendPacket(new PacketPlayOutNamedEntitySpawn(entityPlayer));
 		
-		addJoinPacket(event.getPlayer());
+		// Hide NPC from tab list
+		connection.sendPacket(new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, entityPlayer));
+	}
+	
+	public void remove(Player player) {
+		final PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
+		connection.sendPacket(new PacketPlayOutEntityDestroy(entityPlayer.getId()));
 	}
 }
