@@ -6,7 +6,6 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.v1_16_R1.CraftWorld;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -33,8 +32,9 @@ import tech.jossecottenier.cotteniercraft.management.Debugging;
 import tech.jossecottenier.cotteniercraft.management.Permissions;
 import tech.jossecottenier.cotteniercraft.management.PlayerStatsManager;
 import tech.jossecottenier.cotteniercraft.navigation.Compass;
-import tech.jossecottenier.cotteniercraft.navigation.NPC;
 import tech.jossecottenier.cotteniercraft.navigation.Navigation;
+import tech.jossecottenier.cotteniercraft.util.npc.NPCCommands;
+import tech.jossecottenier.cotteniercraft.util.npc.NPCEvents;
 
 public class Main extends JavaPlugin {
 	
@@ -67,10 +67,10 @@ public class Main extends JavaPlugin {
 		this.getCommand("toggledebugging").setExecutor(new Debugging());
 		this.getCommand("dimension").setExecutor(islandSurvivalCommands);
 		this.getCommand("dimensionwarper").setExecutor(islandSurvivalCommands);
+		this.getCommand("npc").setExecutor(new NPCCommands());
 		
 		final Listener[] eventClasses = {
-				permissions, 
-				new NPC(), 
+				permissions,
 				new HubEvents(compass, navigation),
 				new PlaygroundEvents(),
 				new PlayerStatsManager(),
@@ -79,6 +79,7 @@ public class Main extends JavaPlugin {
 				new ServerEvents(),
 				new Events(),
 				new IslandSurvivalEvents(),
+				new NPCEvents(),
 				spongeWarsShops
 		};
 		
@@ -99,14 +100,8 @@ public class Main extends JavaPlugin {
 	
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-		Player player = sender instanceof Player ? (Player)sender : null;
-		
 		if (label.equalsIgnoreCase("CottenierCraft")) {
 			sender.sendMessage(ChatColor.GOLD + "This server is running version " + ChatColor.RED + "0.4" + ChatColor.GOLD + " of " + ChatColor.RED + "CottenierCraft");
-			return true;
-		} 
-		if (label.equalsIgnoreCase("npc")) {
-			(new NPC()).spawnNPC(player);
 			return true;
 		}
 		if (label.equalsIgnoreCase("myshopsaregone")) {
