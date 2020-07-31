@@ -22,9 +22,14 @@ import net.minecraft.server.v1_16_R1.PlayerInteractManager;
 import net.minecraft.server.v1_16_R1.WorldServer;
 
 public class NPC implements Listener {
-	private EntityPlayer entityPlayer;
+	private final EntityPlayer entityPlayer;
+	private final Location location;
+	private final String name;
 	
 	public NPC(Location location, String name) {
+		this.location = location;
+		this.name = name;
+		
 		MinecraftServer server = ((CraftServer)Bukkit.getServer()).getServer();
 		WorldServer world = ((CraftWorld)Bukkit.getWorld(location.getWorld().getName())).getHandle();
 		GameProfile gameProfile = new GameProfile(UUID.randomUUID(), name);
@@ -57,5 +62,10 @@ public class NPC implements Listener {
 	public void remove(Player player) {
 		final PlayerConnection connection = ((CraftPlayer)player).getHandle().playerConnection;
 		connection.sendPacket(new PacketPlayOutEntityDestroy(entityPlayer.getId()));
+	}
+	
+	@Override
+	public String toString() {
+		return "NPC{location=" + location.toString() + ", name=" + name + "}";
 	}
 }
