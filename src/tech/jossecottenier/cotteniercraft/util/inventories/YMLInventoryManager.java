@@ -59,8 +59,6 @@ public class YMLInventoryManager {
 			}
 		}
 		
-		System.out.println(Arrays.toString(contents));
-		
 		return contents;
 	}
 }
