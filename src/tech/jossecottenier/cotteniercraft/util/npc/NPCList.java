@@ -22,8 +22,8 @@ public class NPCList {
 			for (Player player : Bukkit.getOnlinePlayers()) {
 				npc.remove(player);
 			}
-			
-			npcs.remove(npc);
 		}
+		
+		npcs.clear();
 	}
 }
