@@ -1,6 +1,11 @@
 package tech.jossecottenier.cotteniercraft.util.inventories;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,6 +24,7 @@ public class SavedItem {
 		final int amount = Integer.valueOf(parameters[1]);
 		final int durability = Integer.valueOf(parameters[2]);
 		final String displayName = parameters[3];
+		final String enchantmentsString = parameters[4];
 		
 		final ItemStack item = new ItemStack(material, amount);
 		final ItemMeta meta = item.getItemMeta();
@@ -29,6 +35,18 @@ public class SavedItem {
 		}
 		
 		item.setItemMeta(meta);
+		
+		final String[] enchantmentStrings = enchantmentsString.split("-");
+		final Map<Enchantment, Integer> enchantments = new HashMap<>();
+		
+		for (String keyAndLevel : enchantmentStrings) {
+			final NamespacedKey key = NamespacedKey.minecraft(keyAndLevel.split(":")[0]);
+			final int level = Integer.valueOf(keyAndLevel.split(":")[1]);
+			
+			enchantments.put(Enchantment.getByKey(key), level);
+		}
+		
+		item.addEnchantments(enchantments);
 		
 		return item;
 	}
@@ -41,7 +59,20 @@ public class SavedItem {
 		final int amount = item.getAmount();
 		final int durability = ((Damageable)meta).getDamage();
 		final String displayName = meta.getDisplayName().equals("") ? " " : meta.getDisplayName();
+		final Map<Enchantment, Integer> enchantments = item.getEnchantments();
+		String enchantmentString = "";
+		
+		for (Enchantment enchantment : enchantments.keySet()) {
+			enchantmentString += "-" + enchantment.getKey().getKey() + ":" + enchantments.get(enchantment);
+		}
+		
+		// Removing beginning minus
+		if (!enchantmentString.equals("")) {
+			enchantmentString = enchantmentString.substring(1);
+		} else {
+			enchantmentString = " ";
+		}
 	
-		return name + "," + amount + "," + durability + "," + displayName;
+		return name + "," + amount + "," + durability + "," + displayName + "," + enchantmentString;
 	}
 }

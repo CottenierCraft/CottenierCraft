@@ -2,8 +2,6 @@ package tech.jossecottenier.cotteniercraft.util.inventories;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
-
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -29,6 +27,10 @@ public class YMLInventoryManager {
 		
 		final FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
 		
+		// Clear YML file entry for current user
+		configuration.set(playerName, "");
+		
+		// Add inventory items to empty entry
 		for (int i = 0; i < inventoryItems.length; i++) {
 			if (inventoryItems[i] != null) {
 				configuration.set(playerName + "." + i, (new SavedItem(inventoryItems[i])).toString());
@@ -54,8 +56,6 @@ public class YMLInventoryManager {
 				contents[i] = SavedItem.fromString(retrievedString);
 			}
 		}
-		
-		System.out.println(Arrays.toString(contents));
 		
 		return contents;
 	}
