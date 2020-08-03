@@ -17,3 +17,4 @@ commands:
     usage: "Usage: /dimension [<dimension>|list]"
   dimensionwarper:
   myshopsaregone:
+  shop:

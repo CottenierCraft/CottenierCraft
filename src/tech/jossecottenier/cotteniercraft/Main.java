@@ -67,6 +67,7 @@ public class Main extends JavaPlugin {
 		this.getCommand("toggledebugging").setExecutor(new Debugging());
 		this.getCommand("dimension").setExecutor(islandSurvivalCommands);
 		this.getCommand("dimensionwarper").setExecutor(islandSurvivalCommands);
+		this.getCommand("shop").setExecutor(islandSurvivalCommands);
 		
 		final Listener[] eventClasses = {
 				permissions, 
