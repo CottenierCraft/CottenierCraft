@@ -3,6 +3,7 @@ name: CottenierCraft
 version: "0.4"
 author: Josse Cottenier
 api-version: 1.13
+load: POSTWORLD
 
 commands:
   hub:
@@ -16,4 +17,5 @@ commands:
   dimension:
     usage: "Usage: /dimension [<dimension>|list]"
   dimensionwarper:
+  launchpad:
   myshopsaregone:

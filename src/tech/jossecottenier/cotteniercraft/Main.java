@@ -6,6 +6,7 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.v1_16_R1.CraftWorld;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -23,6 +24,8 @@ import tech.jossecottenier.cotteniercraft.games.ServerList;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvival;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalCommands;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalEvents;
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.items.CustomItems;
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.items.LaunchPad;
 import tech.jossecottenier.cotteniercraft.games.spongewars.Events;
 import tech.jossecottenier.cotteniercraft.games.spongewars.MapList;
 import tech.jossecottenier.cotteniercraft.games.spongewars.ShopNPC;
@@ -86,6 +89,9 @@ public class Main extends JavaPlugin {
 		for (Listener eventClass : eventClasses) {
 			this.getServer().getPluginManager().registerEvents(eventClass, this);
 		}
+		
+		// Should be initializing after other listeners
+		CustomItems.onEnable();
 	}
 	
 	@Override
@@ -104,6 +110,7 @@ public class Main extends JavaPlugin {
 			sender.sendMessage(ChatColor.GOLD + "This server is running version " + ChatColor.RED + "0.4" + ChatColor.GOLD + " of " + ChatColor.RED + "CottenierCraft");
 			return true;
 		}
+		
 		if (label.equalsIgnoreCase("myshopsaregone")) {
 			final SpongeWarsMap spongeWarsMap = MapList.getByWorldName("SpongeWars-Crimson");
 			WorldServer worldServer = ((CraftWorld)Bukkit.getWorld("SpongeWars-Crimson")).getHandle();
@@ -112,6 +119,10 @@ public class Main extends JavaPlugin {
 				ShopNPC shop = new ShopNPC(shopLocation);
 				worldServer.addEntity(shop);
 			}
+		}
+		
+		if (label.equalsIgnoreCase("launchpad")) {
+			((Player)sender).getInventory().addItem(CustomItems.getLaunchPad().getItem());
 		}
 		
 		return false;
