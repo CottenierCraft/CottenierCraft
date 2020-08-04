@@ -22,7 +22,7 @@ import net.luckperms.api.model.user.User;
 import net.md_5.bungee.api.ChatColor;
 
 public class Permissions implements CommandExecutor,Listener {
-	private final List<String> protectedWorlds = Arrays.asList(new String[] { "Hub", "IslandSurvival-Plains" });
+	private final List<String> protectedWorlds = Arrays.asList(new String[] { "Hub"});
 	private final List<Player> adminsPlus = new ArrayList<>();
 	
 	@Override

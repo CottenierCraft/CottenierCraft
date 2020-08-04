@@ -1,10 +1,14 @@
 package tech.jossecottenier.cotteniercraft.games.islandsurvival;
 
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import net.md_5.bungee.api.ChatColor;
 import tech.jossecottenier.cotteniercraft.util.TextDecoration;
@@ -52,6 +56,16 @@ public class IslandSurvivalCommands implements CommandExecutor {
 			}
 			
 			player.getInventory().addItem(IslandSurvival.getDimensionWarper());
+			return true;
+		} else if (label.equalsIgnoreCase("shop")) {
+			player.getInventory().addItem(new ItemStack(Material.WOODEN_HOE, 1));
+			Inventory inv = Bukkit.createInventory(null, 9, ChatColor.RED +  "GUI");
+			final ItemStack plot = new ItemStack(Material.DIRT);
+			final ItemMeta plotMeta = plot.getItemMeta();
+			plotMeta.setDisplayName(ChatColor.BLUE + "A Nice Fertile Plot of Land");
+			plot.setItemMeta(plotMeta);
+			inv.setItem(1, plot);
+			player.openInventory(inv);
 			return true;
 		}
 		
