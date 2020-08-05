@@ -4,8 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -16,17 +18,20 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import net.md_5.bungee.api.ChatColor;
+import tech.jossecottenier.cotteniercraft.Main;
 
-public class LaunchPad implements Listener {
+public class LaunchPad implements CustomItem,Listener {
 	private final List<Location> launchPads = new ArrayList<Location>();
 	private final ItemStack item;
 	
 	private final FileConfiguration customItemsFileConfiguration;
 	
 	public LaunchPad() {
+		// Creating item
 		item = new ItemStack(Material.STONE_PRESSURE_PLATE);
 		final ItemMeta meta = item.getItemMeta();
 		meta.setDisplayName(ChatColor.DARK_PURPLE + "" + ChatColor.BOLD + "Launch Pad");
@@ -38,6 +43,16 @@ public class LaunchPad implements Listener {
 		
 		item.setItemMeta(meta);
 		
+		// Crafting recipe
+		final ShapedRecipe recipe = new ShapedRecipe(new NamespacedKey(Main.instance, "launchpad"), item);
+		recipe.shape("111", "232");
+		recipe.setIngredient('1', Material.STONE_SLAB);
+		recipe.setIngredient('2', Material.STICK);
+		recipe.setIngredient('3', Material.FIREWORK_ROCKET);
+		
+		Bukkit.getServer().addRecipe(recipe);
+		
+		// Loading launch pad locations from file
 		customItemsFileConfiguration = YamlConfiguration.loadConfiguration(CustomItems.getCustomItemsFile());
 		
 		final List<String> loadedLocationStrings = customItemsFileConfiguration.getStringList("launchpads");
