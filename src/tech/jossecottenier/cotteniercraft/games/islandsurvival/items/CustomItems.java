@@ -8,12 +8,14 @@ import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 import tech.jossecottenier.cotteniercraft.Main;
 
 public class CustomItems {
-	private static LaunchPad launchPad;
+	private static final List<CustomItem> customItems = new ArrayList<>();
 	private static final List<Listener> listeners = new ArrayList<>();
+	private static LaunchPad launchPad;
 	
 	private static final File file = new File(Main.instance.getDataFolder() + "/islandsurvival/customitems.yml");
 	
@@ -29,6 +31,7 @@ public class CustomItems {
 		
 		// Instantiating custom item classes AFTER (they require said file)
 		launchPad = new LaunchPad();
+		customItems.add(launchPad);
 		listeners.add(launchPad);
 		
 		// Registering listeners
@@ -39,6 +42,20 @@ public class CustomItems {
 	
 	public static File getCustomItemsFile() {
 		return file;
+	}
+	
+	public static ItemStack getItemByName(String name) {
+		ItemStack item = null;
+		
+		for (CustomItem customItem : customItems) {
+			final ItemStack possibleItem = customItem.getItem();
+			
+			if (possibleItem.getItemMeta().getDisplayName().equals(name)) {
+				item = possibleItem;
+			}
+		}
+		
+		return item;
 	}
 	
 	public static LaunchPad getLaunchPad() {
