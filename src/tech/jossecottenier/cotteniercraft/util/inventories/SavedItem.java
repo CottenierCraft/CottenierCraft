@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import tech.jossecottenier.cotteniercraft.games.islandsurvival.items.CustomItems;
+
 public class SavedItem {
 	private final ItemStack item;
 	
@@ -26,7 +28,14 @@ public class SavedItem {
 		final String displayName = parameters[3];
 		final String enchantmentsString = parameters[4];
 		
-		final ItemStack item = new ItemStack(material, amount);
+		// Custom item if it is one, null if not
+		ItemStack item = CustomItems.getItemByName(displayName);
+		
+		// If not a custom item (and thus null), assign the correct ItemStack
+		if (item == null) {
+			item = new ItemStack(material, amount);
+		}
+		
 		final ItemMeta meta = item.getItemMeta();
 		
 		((Damageable)meta).setDamage(durability);
