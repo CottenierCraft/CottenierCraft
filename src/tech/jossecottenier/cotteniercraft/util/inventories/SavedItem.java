@@ -36,17 +36,20 @@ public class SavedItem {
 		
 		item.setItemMeta(meta);
 		
-		final String[] enchantmentStrings = enchantmentsString.split("-");
-		final Map<Enchantment, Integer> enchantments = new HashMap<>();
-		
-		for (String keyAndLevel : enchantmentStrings) {
-			final NamespacedKey key = NamespacedKey.minecraft(keyAndLevel.split(":")[0]);
-			final int level = Integer.valueOf(keyAndLevel.split(":")[1]);
+		// If no enchantments are applied, the enchantment string will be a single space
+		if (!enchantmentsString.equals(" ")) {
+			final String[] enchantmentStrings = enchantmentsString.split("-");
+			final Map<Enchantment, Integer> enchantments = new HashMap<>();
 			
-			enchantments.put(Enchantment.getByKey(key), level);
+			for (String keyAndLevel : enchantmentStrings) {
+				final NamespacedKey key = NamespacedKey.minecraft(keyAndLevel.split(":")[0]);
+				final int level = Integer.valueOf(keyAndLevel.split(":")[1]);
+				
+				enchantments.put(Enchantment.getByKey(key), level);
+			}
+			
+			item.addEnchantments(enchantments);
 		}
-		
-		item.addEnchantments(enchantments);
 		
 		return item;
 	}
