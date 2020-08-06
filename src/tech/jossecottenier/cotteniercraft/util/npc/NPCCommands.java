@@ -15,7 +15,7 @@ public class NPCCommands implements CommandExecutor {
 		}
 		
 		if (args[0].equals("add")) {
-			NPCList.addNpc(new NPC(player.getLocation(), args[1]));
+			NPCList.addNpc(new NPC(player.getLocation(), args[1], args[2], args[3]));
 		}
 		
 		return true;
