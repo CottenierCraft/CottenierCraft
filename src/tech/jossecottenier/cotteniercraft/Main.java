@@ -25,7 +25,6 @@ import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvival;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalCommands;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.IslandSurvivalEvents;
 import tech.jossecottenier.cotteniercraft.games.islandsurvival.items.CustomItems;
-import tech.jossecottenier.cotteniercraft.games.islandsurvival.items.LaunchPad;
 import tech.jossecottenier.cotteniercraft.games.spongewars.Events;
 import tech.jossecottenier.cotteniercraft.games.spongewars.MapList;
 import tech.jossecottenier.cotteniercraft.games.spongewars.ShopNPC;
