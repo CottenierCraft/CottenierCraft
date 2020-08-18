@@ -1,13 +1,13 @@
 package tech.jossecottenier.cotteniercraft.games.spongewars;
 
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_16_R1.CraftWorld;
+import org.bukkit.craftbukkit.v1_16_R2.CraftWorld;
 import org.bukkit.entity.LivingEntity;
 
 import net.md_5.bungee.api.ChatColor;
-import net.minecraft.server.v1_16_R1.ChatComponentText;
-import net.minecraft.server.v1_16_R1.EntityPiglin;
-import net.minecraft.server.v1_16_R1.EntityTypes;
+import net.minecraft.server.v1_16_R2.ChatComponentText;
+import net.minecraft.server.v1_16_R2.EntityPiglin;
+import net.minecraft.server.v1_16_R2.EntityTypes;
 
 public class ShopNPC extends EntityPiglin {
 	private final Location location;

@@ -9,6 +9,10 @@ import org.bukkit.entity.Player;
 public class NPCList {
 	private static final List<NPC> npcs = new ArrayList<>();
 	
+	public static void saveNpcs() {
+		
+	}
+	
 	public static List<NPC> getNpcs() {
 		return npcs;
 	}
